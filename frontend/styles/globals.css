@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-ableton-bg text-ableton-text font-sans antialiased;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-ableton-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ableton-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ableton-muted;
+  }
+}
+
+@layer components {
+  .module-panel {
+    @apply bg-ableton-surface border border-ableton-border rounded-lg overflow-hidden;
+  }
+
+  .module-header {
+    @apply flex items-center justify-between px-4 py-2 bg-ableton-elevated border-b border-ableton-border;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-ableton-accent text-white rounded-md font-medium
+    hover:bg-opacity-90 transition-all duration-150 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-ableton-elevated text-ableton-text border border-ableton-border
+    rounded-md font-medium hover:bg-ableton-border transition-all duration-150;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 bg-ableton-bg border border-ableton-border rounded-md
+    text-ableton-text placeholder:text-ableton-muted focus:outline-none
+    focus:border-ableton-accent focus:ring-1 focus:ring-ableton-accent transition-colors;
+  }
+
+  .select-field {
+    @apply px-3 py-2 bg-ableton-bg border border-ableton-border rounded-md
+    text-ableton-text focus:outline-none focus:border-ableton-accent;
+  }
+
+  .fader-track {
+    @apply w-2 bg-ableton-bg rounded-full relative;
+  }
+
+  .fader-thumb {
+    @apply w-4 h-6 bg-ableton-accent rounded-sm absolute left-1/2 -translate-x-1/2 cursor-pointer;
+  }
+
+  .meter-bar {
+    @apply h-full rounded-sm transition-all duration-75;
+    background: linear-gradient(to top, #4caf50, #a8d844, #ff9800, #f44336);
+  }
+}
