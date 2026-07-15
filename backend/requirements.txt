@@ -27,6 +27,11 @@ librosa==0.10.2.post1
 numpy==1.26.4
 scipy==1.13.1
 soundfile==0.12.1
+# Pinned explicitly: librosa allows soxr>=0.3.2 with no upper bound, so pip
+# tries the newest soxr (1.1.0) first. That version has no prebuilt wheel for
+# macOS < 10.14 and fails to compile from source on old Xcode toolchains.
+# 0.4.0 is the last soxr release with a macOS 10.9 wheel (works on 10.13.6).
+soxr==0.4.0
 
 # Database & Cache
 sqlalchemy==2.0.36
