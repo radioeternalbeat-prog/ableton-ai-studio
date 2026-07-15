@@ -11,9 +11,17 @@ class Settings(BaseSettings):
     port: int = 8000
     debug: bool = True
 
-    # Ollama AI (Local, Free, Open Source)
+    # AI Provider: "ollama" (local, needs macOS 11+) or "openrouter" (cloud, free tier, works on any OS)
+    ai_provider: str = "ollama"
+
+    # Ollama AI (Local, Free, Open Source) - requires macOS 11 Big Sur or newer
     ollama_host: str = "http://localhost:11434"
     ollama_model: str = "mistral"
+
+    # OpenRouter AI (Cloud, Free tier, works on ANY operating system including old Macs)
+    # Get a free API key at https://openrouter.ai/keys (no credit card required)
+    openrouter_api_key: str = ""
+    openrouter_model: str = "meta-llama/llama-3.1-8b-instruct:free"
 
     # Ableton OSC
     ableton_osc_host: str = "127.0.0.1"

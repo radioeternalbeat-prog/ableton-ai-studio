@@ -9,6 +9,7 @@ from typing import List, Optional
 from loguru import logger
 
 from app.services.ai_engine import ai_engine
+from app.config import settings
 
 router = APIRouter()
 
@@ -108,6 +109,6 @@ async def check_ai_health():
         "status": "healthy" if healthy else "unavailable",
         "current_model": ai_engine.model,
         "available_models": models,
-        "provider": "ollama",
-        "cost": "FREE (local)",
+        "provider": settings.ai_provider,
+        "cost": "FREE (local)" if settings.ai_provider == "ollama" else "FREE (cloud tier)",
     }

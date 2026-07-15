@@ -8,6 +8,7 @@ from loguru import logger
 from app.config import settings
 from app.services.osc_bridge import AbletonOSCBridge
 from app.services.websocket_manager import WebSocketManager
+from app.services.ai_engine import ai_engine
 from app.modules.chat import router as chat_router
 from app.modules.mixer import router as mixer_router
 from app.modules.composition import router as composition_router
@@ -47,7 +48,7 @@ async def lifespan(app: FastAPI):
     logger.info("✅ AbletonAI Studio ready!")
     logger.info(f"🌐 Frontend: {settings.frontend_url}")
     logger.info(f"🎹 Ableton OSC: {settings.ableton_osc_host}:{settings.ableton_osc_send_port}")
-    logger.info(f"🤖 AI Model: {settings.ollama_model} via Ollama")
+    logger.info(f"🤖 AI Provider: {settings.ai_provider} | Model: {ai_engine.model}")
 
     # Store in app state for access in routes
     app.state.osc_bridge = osc_bridge
@@ -96,7 +97,8 @@ async def root():
         "status": "running",
         "app": "AbletonAI Studio",
         "version": "1.0.0",
-        "ai_model": settings.ollama_model,
+        "ai_model": ai_engine.model,
+        "ai_provider": settings.ai_provider,
         "ableton_connected": osc_bridge.is_connected if osc_bridge else False,
     }
 
@@ -112,9 +114,9 @@ async def get_status():
             "port": settings.ableton_osc_send_port,
         },
         "ai": {
-            "provider": "ollama",
-            "model": settings.ollama_model,
-            "host": settings.ollama_host,
+            "provider": settings.ai_provider,
+            "model": ai_engine.model,
+            "host": settings.ollama_host if settings.ai_provider == "ollama" else "https://openrouter.ai",
         },
         "websocket_clients": ws_manager.active_connections_count if ws_manager else 0,
     }
