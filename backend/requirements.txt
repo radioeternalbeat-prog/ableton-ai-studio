@@ -11,10 +11,9 @@ websockets==14.1
 python-socketio==5.11.4
 
 # OSC Communication with Ableton
-python-osc==1.9.0
+python-osc==1.8.3
 
-# AI - Ollama (local, free, open-source)
-ollama==0.4.4
+# AI - HTTP client used for both Ollama and OpenRouter
 httpx==0.28.1
 
 # Music Theory & MIDI
